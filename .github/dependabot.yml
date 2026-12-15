@@ -1,0 +1,43 @@
+# Weekly grouped updates for the pinned Python requirements, the base
+# images and the workflow actions.
+version: 2
+
+updates:
+  - package-ecosystem: pip
+    directories:
+      - "/reranker"
+      - "/transformer_server"
+      - "/transformer-host"
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      python-packages:
+        applies-to: version-updates
+        patterns: ["*"]
+        update-types: ["patch", "minor"]
+      python-security:
+        applies-to: security-updates
+        patterns: ["*"]
+
+  - package-ecosystem: docker
+    directories:
+      - "/reranker"
+      - "/transformer_server"
+      - "/transformer-host"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      base-images:
+        patterns: ["*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      actions:
+        patterns: ["*"]

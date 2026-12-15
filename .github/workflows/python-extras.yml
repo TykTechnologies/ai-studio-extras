@@ -1,17 +1,15 @@
 # yamllint disable rule:line-length rule:truthy
 name: Python extras images
-# The optional reranker and transformer server images that the Helm
-# subcharts deploy (tykio/reranker_cpu, tykio/transformer_server_cpu).
+# The optional reranker and transformer server images
+# (tykio/reranker_cpu, tykio/transformer_server_cpu).
 # Every run builds them and fails on a fixable High or Critical finding.
 # A tag extras-vX.Y.Z also publishes both as vX.Y.Z and latest.
-# utils/transformer-host is built and scanned only.
+# transformer-host is built and scanned only.
 on:
   pull_request:
-    paths:
-      - "extra/**"
-      - "utils/transformer-host/**"
-      - ".github/workflows/python-extras.yml"
   push:
+    branches:
+      - main
     tags:
       - "extras-v*"
   workflow_dispatch:
@@ -32,13 +30,13 @@ jobs:
       matrix:
         include:
           - name: reranker
-            context: extra/reranker
+            context: reranker
             image: tykio/reranker_cpu
           - name: transformer_server
-            context: extra/transformer_server
+            context: transformer_server
             image: tykio/transformer_server_cpu
           - name: transformer-host
-            context: utils/transformer-host
+            context: transformer-host
             image: ""
     steps:
       - name: Checkout
